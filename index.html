@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigBao Express | Big Flavour. Soft Bao.</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --yellow: #FCF703;
+  --blue: #00B2FC;
+  --red: #FC002B;
+  --black: #151515;
+  --cream: #FFFDF0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--black);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* NAVIGATION */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+nav a {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+nav a:hover {
+  color: var(--red);
+}
+
+.contact-btn {
+  background: var(--yellow);
+  padding: 13px 18px;
+  border: 1px solid var(--black);
+}
+
+.menu-toggle {
+  display: none;
+  background: var(--yellow);
+  border: 1px solid var(--black);
+  padding: 10px;
+  font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--yellow);
+}
+
+.hero-content {
+  padding: 90px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(75px, 10vw, 140px);
+  line-height: .82;
+  letter-spacing: -9px;
+  margin: 35px 0;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: var(--red);
+}
+
+.hero p {
+  max-width: 400px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: var(--black);
+  color: white;
+  padding: 17px 23px;
+  margin-top: 30px;
+  width: fit-content;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  background: var(--red);
+  transform: translateY(-4px);
+}
+
+.hero-image {
+  background: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-image::before {
+  content: "BAO WOW!";
+  position: absolute;
+  background: var(--red);
+  color: white;
+  width: 390px;
+  height: 390px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 65px;
+  font-weight: 900;
+  transform: rotate(-12deg);
+  border: 3px solid var(--black);
+}
+
+.hero-image::after {
+  content: "BIG FLAVOUR. SOFT BAO.";
+  position: absolute;
+  bottom: 35px;
+  right: 25px;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* BRAND MESSAGE */
+
+.marquee {
+  background: var(--black);
+  color: var(--yellow);
+  padding: 17px;
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+section {
+  padding: 100px 9%;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 15px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(50px, 7vw, 90px);
+  line-height: .9;
+  letter-spacing: -5px;
+  margin: 35px 0;
+}
+
+h2 span {
+  color: var(--red);
+}
+
+.about p {
+  line-height: 1.8;
+  color: #666;
+  font-size: 15px;
+}
+
+.about-box {
+  background: var(--blue);
+  padding: 60px 30px;
+  border: 2px solid var(--black);
+  text-align: center;
+  box-shadow: 10px 10px var(--black);
+  transform: rotate(-2deg);
+}
+
+.about-box strong {
+  font-size: 45px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* MENU */
+
+.menu-section {
+  background: #F2F0E5;
+}
+
+.menu-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin: 50px 0;
+}
+
+.menu-heading p {
+  max-width: 250px;
+  line-height: 1.7;
+  color: #666;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.menu-card {
+  min-height: 230px;
+  padding: 20px;
+  border: 1px solid var(--black);
+  position: relative;
+  transition: .3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 6px 6px var(--black);
+}
+
+.yellow { background: var(--yellow); }
+.blue { background: var(--blue); }
+.red { background: var(--red); color: white; }
+.cream { background: var(--cream); }
+
+.menu-card small {
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.menu-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 31px;
+  line-height: .95;
+  margin-top: 50px;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+}
+
+.menu-card p {
+  font-size: 11px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* LOCATIONS */
+
+.locations-list {
+  margin-top: 40px;
+  border-top: 1px solid var(--black);
+}
+
+.location {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 10px;
+  border-bottom: 1px solid #ccc;
+  transition: .2s;
+}
+
+.location:hover {
+  background: var(--yellow);
+  padding-left: 20px;
+}
+
+.location h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px;
+}
+
+.location span {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--red);
+}
+
+/* CONTACT */
+
+.contact-section {
+  background: var(--red);
+  color: white;
+  position: relative;
+}
+
+.contact-section h2 {
+  font-size: clamp(65px, 11vw, 130px);
+}
+
+.contact-section h2 span {
+  color: var(--yellow);
+}
+
+.contact-section p {
+  line-height: 1.7;
+}
+
+.contact-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.contact-buttons a {
+  padding: 17px 22px;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 900;
+  border: 1px solid var(--black);
+  transition: .2s;
+}
+
+.contact-buttons a:hover {
+  background: var(--blue);
+  transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--black);
+  color: white;
+  padding: 30px 7%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+footer span {
+  color: var(--red);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    min-height: 400px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    padding: 25px;
+    flex-direction: column;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .hero-content {
+    padding: 70px 7%;
+  }
+
+  .hero h1 {
+    font-size: 85px;
+  }
+
+  .hero-image::before {
+    width: 280px;
+    height: 280px;
+    font-size: 45px;
+  }
+
+  section {
+    padding: 70px 7%;
+  }
+
+  .menu-heading {
+    display: block;
+  }
+
+  .menu-heading p {
+    margin-top: 20px;
+  }
+
+  .menu-grid {
+    gap: 10px;
+  }
+
+  .menu-card {
+    min-height: 190px;
+    padding: 13px;
+  }
+
+  .menu-card h3 {
+    font-size: 23px;
+  }
+
+  .location h3 {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#home" class="logo">BIGBAO <span>EXPRESS</span></a>
+
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+
+  <nav>
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#locations">Locations</a>
+    <a href="#contact" class="contact-btn">Contact ↗</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">THE BAO SCENE STARTS HERE</div>
+
+    <h1>BIG<br><span>BAO</span><br>ENERGY!</h1>
+
+    <p>
+      Soft, fluffy bao. Loud, unapologetic flavours.
+      Your next favourite bite is waiting.
+    </p>
+
+    <a href="#menu" class="primary-btn">
+      Explore the menu ↓
+    </a>
+  </div>
+
+  <div class="hero-image"></div>
+</section>
+
+<div class="marquee">
+  BIG FLAVOUR ✳ SOFT BAO ✳ ZERO BORING BITES ✳
+</div>
+
+<!-- ABOUT -->
+
+<section id="story">
+
+  <div class="section-label">01 — THE BIG IDEA</div>
+
+  <div class="about">
+    <div>
+      <h2>NOT JUST A<br>BAO. <span>A WHOLE MOOD.</span></h2>
+
+      <p>
+        BigBao Express brings the fun, flavour and feel-good
+        energy — all wrapped up in one fluffy bao.
+
+        Made for curious food lovers, bold appetites and
+        people who love trying something new.
+      </p>
+    </div>
+
+    <div class="about-box">
+      <strong>GOOD<br>VIBES.<br>GREAT BAO.</strong>
+    </div>
+  </div>
+
+</section>
+
+<!-- MENU -->
+
+<section class="menu-section" id="menu">
+
+  <div class="section-label">02 — THE LINE-UP</div>
+
+  <div class="menu-heading">
+    <h2>THE BAO<br><span>BOARD.</span></h2>
+
+    <p>
+      Eight ways to make your day tastier.
+      Which one are you trying first?
+    </p>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="menu-card yellow">
+      <small>01 / BBX</small>
+      <h3>Dayum<br>Bao</h3>
+      <p>A proper flavour-packed favourite.</p>
+    </div>
+
+    <div class="menu-card blue">
+      <small>02 / BBX</small>
+      <h3>Korean<br>Bull Dog</h3>
+      <p>Korean-inspired attitude in every bite.</p>
+    </div>
+
+    <div class="menu-card red">
+      <small>03 / BBX</small>
+      <h3>Dragon<br>Gold</h3>
+      <p>A golden pick with big personality.</p>
+    </div>
+
+    <div class="menu-card cream">
+      <small>04 / BBX</small>
+      <h3>Gochujung<br>Bao</h3>
+      <p>A bold, Korean-inspired flavour hit.</p>
+    </div>
+
+    <div class="menu-card cream">
+      <small>05 / BBX</small>
+      <h3>Dynamite<br>Bao</h3>
+      <p>Bringing the heat to your bao break.</p>
+    </div>
+
+    <div class="menu-card red">
+      <small>06 / BBX</small>
+      <h3>Perroyaza<br>Bao</h3>
+      <p>A signature name with a bold bite.</p>
+    </div>
+
+    <div class="menu-card blue">
+      <small>07 / BBX</small>
+      <h3>Tandoori<br>Bao</h3>
+      <p>A familiar favourite, bao-style.</p>
+    </div>
+
+    <div class="menu-card yellow">
+      <small>08 / BBX</small>
+      <h3>Prawn<br>Bao</h3>
+      <p>A seafood pick for your next craving.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LOCATIONS -->
+
+<section id="locations">
+
+  <div class="section-label">03 — COME FIND US</div>
+
+  <h2>GOOD BAO.<br><span>GOOD PLACES.</span></h2>
+
+  <p>
+    Find BigBao Express in these cities.
+    Contact us to confirm your nearest outlet.
+  </p>
+
+  <div class="locations-list">
+
+    <div class="location">
+      <h3>Bengaluru</h3>
+      <span>BLR ↗</span>
+    </div>
+
+    <div class="location">
+      <h3>Goa</h3>
+      <span>GOA ↗</span>
+    </div>
+
+    <div class="location">
+      <h3>Visakhapatnam</h3>
+      <span>VIZAG ↗</span>
+    </div>
+
+    <div class="location">
+      <h3>Kolkata</h3>
+      <span>CCU ↗</span>
+    </div>
+
+    <div class="location">
+      <h3>Ranchi</h3>
+      <span>IXR ↗</span>
+    </div>
+
+    <div class="location">
+      <h3>Bhubaneswar</h3>
+      <span>BBI ↗</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+
+  <div class="section-label">04 — LET'S CONNECT</div>
+
+  <h2>GOT A<br><span>CRAVING?</span></h2>
+
+  <p>
+    Questions, orders or just want to talk bao?
+    We're one message away.
+  </p>
+
+  <div class="contact-buttons">
+
+    <a href="tel:8349070751">
+      CALL 8349070751 ↗
+    </a>
+
+    <a href="https://wa.me/918349070751" target="_blank">
+      WHATSAPP US ↗
+    </a>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <div>BIGBAO <span>EXPRESS</span></div>
+  <p>© 2026 BigBao Express. All rights reserved.</p>
+  <a href="#home">BACK TO TOP ↑</a>
+</footer>
+
+<script>
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('nav');
+
+toggle.addEventListener('click', () => {
+  nav.classList.toggle('open');
+});
+
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>
